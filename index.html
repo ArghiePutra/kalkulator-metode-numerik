@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalkulator Metode Numerik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+      <h1>Kalkulator Metode Numerik</h1>
+    </header>
+
+    <div class="main-content">
+
+  <!-- MENU -->
+  <div id="menu" class="main-menu">
+    <button onclick="tampilGauss()" class="menu-item">
+      <img src="img/icon-regresi.jpg" class="menu-icon">
+      <span>Regresi Linear</span>
+    </button>
+
+    <button onclick="tampilInterpolasi()" class="menu-item">
+      <img src="img/icon-interpolasi.jpg" class="menu-icon">
+      <span>Interpolasi Linear</span>
+    </button>
+  </div>
+    
+    <!-- BAGIAN REGRESI LINEAR -->
+<div id="gauss" style="display:none; width:100%;">
+    <h2>Kalkulator Regresi Linear</h2>
+    <button class="btn-back" onclick="kembaliKeMenu()">← Kembali</button>
+
+    <div class="container">
+
+    <!-- KIRI: INPUT -->
+    <div class="kiri">
+
+      <table border="1" cellpadding="5">
+        <thead>
+          <tr>
+            <th>x</th>
+            <th>y</th>
+          </tr>
+        </thead>
+        <tbody id="tabelData">
+          <tr>
+            <td><input type="number"></td>
+            <td><input type="number"></td>
+          </tr>
+          <tr>
+            <td><input type="number"></td>
+            <td><input type="number"></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <br>
+      <button onclick="tambahBaris()">Tambah Data</button>
+
+      <br><br>
+      <label>Prediksi nilai y untuk x = </label>
+      <input type="number" id="xPrediksi">
+      <button onclick="prediksiY()">Hitung Prediksi</button>
+
+      <br><br>
+      <button onclick="hitungRegresi()">Hitung Regresi</button>
+
+      <!-- PETUNJUK DI KIRI BAWAH -->
+      <p style="margin-top:15px;">
+        <b>Petunjuk Penggunaan:</b><br>
+        1. Masukkan data x dan y<br>
+        2. Klik <b>Hitung Regresi</b><br>
+        3. Masukkan nilai x prediksi<br>
+        4. Klik <b>Hitung Prediksi</b>
+      </p>
+
+    </div>
+
+    <!-- KANAN: OUTPUT -->
+    <div class="kanan">
+      <h3>Hasil:</h3>
+      <div id="hasil"></div>
+
+      <h3>Langkah Perhitungan:</h3>
+      <pre id="langkahRegresi"></pre>
+    </div>
+
+  </div>
+</div>
+
+
+    <!-- BAGIAN INTERPOLASI -->
+    <div id="interpolasi" style="display:none;">
+  <h2>Kalkulator Interpolasi Linear</h2>
+  <button class="btn-back" onclick="kembaliKeMenu()">← Kembali</button>
+
+  <div class="container">
+
+    <!-- KIRI: INPUT -->
+    <div class="kiri">
+      <label>x₀:</label>
+      <input type="number" id="x0"><br><br>
+
+      <label>y₀:</label>
+      <input type="number" id="y0"><br><br>
+
+      <label>x₁:</label>
+      <input type="number" id="x1"><br><br>
+
+      <label>y₁:</label>
+      <input type="number" id="y1"><br><br>
+
+      <label>Nilai x:</label>
+      <input type="number" id="x"><br><br>
+
+      <button onclick="hitungInterpolasi()">Hitung</button>
+    </div>
+
+    <!-- KANAN: OUTPUT -->
+    <div class="kanan">
+      <h3>Hasil:</h3>
+      <div id="hasilInterpolasi"></div>
+
+      <h3>Langkah Perhitungan:</h3>
+      <pre id="langkahInterpolasi"></pre>
+    </div>
+
+  </div>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

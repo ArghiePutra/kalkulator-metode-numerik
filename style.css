@@ -1,0 +1,156 @@
+/* Hilangkan spinner di Chrome, Edge, Safari */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+header {
+  text-align: center;
+  padding-top: 30px;
+    padding-bottom: 10px;
+}
+
+header h1 {
+  font-size: 2.5em;
+  color: #2c3e50;
+  font-family: serif;
+}
+
+.container {
+  display: flex;
+  gap: 40px;
+  max-width: 900px;   /* KUNCI UTAMA */
+  margin: 0 auto;     /* Pusatkan container */
+}
+
+.kiri {
+  width: 45%;
+}
+
+.kanan {
+  width: 55%;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background-color: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+}
+
+.kiri h2 {
+  margin-bottom: 20px;
+}
+
+.kiri label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 4px;
+}
+
+.kiri input {
+  width: 100%;
+  max-width: 220px;
+  padding: 4px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 300px;
+}
+
+table th, table td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+
+table th {
+  background-color: #34495e;
+  color: #fff;
+}
+
+.main-content {
+    flex: 1;
+    min-height: 80vh; 
+    display: flex;       /* Aktifkan Flexbox */
+    justify-content: center; /* Pusatkan Horizontal */
+    align-items: flex-start;  /* Pusatkan Vertikal */
+    padding-top: 40px; 
+}
+
+.main-menu {
+    display: flex;
+    gap: 60px; /* Jarak antara tombol Regresi dan Interpolasi */
+    justify-content: center;
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ========================= 3. GAYA TOMBOL (menu-item) ========================= */
+.menu-item {
+    /* Penataan Elemen di dalam tombol */
+    display: flex;
+    flex-direction: column; /* Membuat ikon di atas teks (Vertikal) */
+    align-items: center; /* Pusatkan ikon dan teks di tengah tombol */
+    
+    padding: 35px 40px;
+    width: 200px; /* Lebar tombol */
+    
+    /* Gaya Visual */
+    border: none;
+    border-radius: 12px;
+    background-color: #ecf0f1;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+}
+
+/* Efek Interaktif (Hover) */
+.menu-item:hover {
+    transform: translateY(-5px); /* Tombol sedikit terangkat */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    background-color: #ffffff;
+}
+
+/* Mengatur Ukuran Gambar Ikon */
+.menu-icon {
+    width: 70px; /* Ukuran ikon */
+    height: 70px;
+    margin-bottom: 12px; /* Jarak antara ikon dan teks */
+    object-fit: contain; /* Memastikan gambar tidak terpotong */
+}
+
+/* Mengatur Gaya Teks Menu */
+.menu-item span {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.btn-back {
+  position: fixed;        /* Kunci ke layar */
+  bottom: 20px;           /* Jarak dari bawah */
+  left: 20px;             /* Jarak dari kiri */
+
+  padding: 10px 16px;
+  font-size: 0.9em;
+  border: none;
+  border-radius: 6px;
+  background-color: #ddd;
+  cursor: pointer;
+  z-index: 1000;          /* Biar selalu di atas */
+}
+
+.btn-back:hover {
+  background-color: #ccc;
+}
+
